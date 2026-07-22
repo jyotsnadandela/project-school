@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Plus+Jakarta+Sans:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-header {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .mask-gradient {
+            mask-image: linear-gradient(to top, transparent, black 20%);
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-container": "#ffd6a8",
+                      "surface-container": "#e5eeff",
+                      "on-primary-fixed": "#00174d",
+                      "on-secondary-fixed-variant": "#005137",
+                      "primary-fixed": "#dbe1ff",
+                      "surface-container-high": "#dfe9fa",
+                      "surface-container-highest": "#d9e3f4",
+                      "outline-variant": "#c3c5d7",
+                      "surface-container-low": "#eef4ff",
+                      "on-surface-variant": "#434654",
+                      "primary-fixed-dim": "#b5c4ff",
+                      "on-tertiary-fixed": "#2a1700",
+                      "background": "#f8f9ff",
+                      "on-error-container": "#93000a",
+                      "on-error": "#ffffff",
+                      "on-tertiary-fixed-variant": "#653e00",
+                      "inverse-on-surface": "#eaf1ff",
+                      "surface-container-lowest": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "inverse-primary": "#b5c4ff",
+                      "primary-container": "#1a56db",
+                      "tertiary": "#694100",
+                      "on-secondary": "#ffffff",
+                      "on-primary-container": "#d4dcff",
+                      "primary": "#003fb1",
+                      "surface": "#f8f9ff",
+                      "on-surface": "#121c28",
+                      "secondary-fixed": "#85f8c4",
+                      "surface-variant": "#d9e3f4",
+                      "surface-tint": "#1353d8",
+                      "surface-dim": "#d1dbec",
+                      "on-primary-fixed-variant": "#003dab",
+                      "on-background": "#121c28",
+                      "error": "#ba1a1a",
+                      "on-secondary-container": "#00714e",
+                      "secondary-fixed-dim": "#68dba9",
+                      "tertiary-fixed": "#ffddb8",
+                      "secondary": "#006c4a",
+                      "on-primary": "#ffffff",
+                      "tertiary-fixed-dim": "#ffb95f",
+                      "surface-bright": "#f8f9ff",
+                      "on-secondary-fixed": "#002114",
+                      "secondary-container": "#82f5c1",
+                      "inverse-surface": "#27313e",
+                      "outline": "#737686",
+                      "on-tertiary": "#ffffff",
+                      "tertiary-container": "#895600"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "element-gap": "8px",
+                      "stack-gap": "16px",
+                      "base": "4px",
+                      "section-margin": "32px",
+                      "container-padding": "20px"
+              },
+              "fontFamily": {
+                      "body-md": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-sm": ["Plus Jakarta Sans"],
+                      "display-lg": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "body-sm": ["Inter"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen pb-32">
+<!-- Top Navigation (Shell Implementation) -->
+<header class="w-full top-0 sticky bg-surface dark:bg-surface-dim shadow-sm flex justify-between items-center px-container-padding py-4 w-full z-40 glass-header">
+<div class="flex items-center gap-3">
+<button class="text-primary dark:text-primary-fixed active:scale-95 duration-150 p-2 rounded-full hover:bg-surface-container-low">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">EduSearch Hyderabad</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined">share</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+</header>
+<!-- Hero Section: Campus Imagery -->
+<section class="relative h-[45vh] w-full overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A grand, sprawling modern school campus in Hyderabad featuring a vast green playground, red-brick administrative buildings with colonial architecture, and sunlight filtering through ancient banyan trees. The sky is a clear, vibrant blue, and the atmosphere feels serene and established. The image is captured in a soft professional photography style with warm, natural lighting that emphasizes the growth and nurturing environment of Bhavan's Ramakrishna Vidyalaya." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCxeyJd5JPGjlpP7qKujREXblqUGcL1XJQrJZXt0Xw_bL4Mdu35MaXHl_LwE4LqR52IIHQXjzaDZXpGWHpWdadyrb9Jg7Bh4Hmao_k_kcalSlcuUfXTtbpG_jlP575LwC4HTpHUyTLcwapVfjPawDLgCzgDXS-1eIjqGX2HM3kLi6ymjNMSwti9GBUl_z_5-cll7JLREMTG0nfffdtqTVkigJX_xIIylD7VQ-2-HknbVcX3PgpXjNr6')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+<div class="absolute bottom-6 left-container-padding right-container-padding flex justify-between items-end">
+<div>
+<div class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full inline-flex items-center gap-1 mb-2">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md">9.2 / 10 Parent Rating</span>
+</div>
+<h2 class="font-display-lg text-display-lg text-on-surface drop-shadow-sm">Bhavan's Ramakrishna Vidyalaya</h2>
+<p class="flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+                    Sainikpuri, Secunderabad, Hyderabad
+                </p>
+</div>
+<div class="flex gap-2">
+<button class="bg-white/90 backdrop-blur-md p-3 rounded-xl shadow-sm hover:bg-white transition-all active:scale-95">
+<span class="material-symbols-outlined text-primary">photo_library</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Main Content Grid -->
+<main class="max-w-5xl mx-auto px-container-padding mt-8 grid grid-cols-1 md:grid-cols-12 gap-stack-gap">
+<!-- Left Column: Details -->
+<div class="md:col-span-8 space-y-8">
+<!-- Quick Stats Bento -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant/30 text-center">
+<span class="material-symbols-outlined text-primary mb-2">payments</span>
+<p class="text-on-surface-variant font-label-md text-label-md uppercase">Fee Range</p>
+<p class="font-headline-sm text-headline-sm text-on-surface">₹65k - 85k</p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant/30 text-center">
+<span class="material-symbols-outlined text-primary mb-2">school</span>
+<p class="text-on-surface-variant font-label-md text-label-md uppercase">Board</p>
+<p class="font-headline-sm text-headline-sm text-on-surface">CBSE</p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant/30 text-center">
+<span class="material-symbols-outlined text-primary mb-2">groups</span>
+<p class="text-on-surface-variant font-label-md text-label-md uppercase">Ratio</p>
+<p class="font-headline-sm text-headline-sm text-on-surface">1:30</p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant/30 text-center">
+<span class="material-symbols-outlined text-primary mb-2">verified</span>
+<p class="text-on-surface-variant font-label-md text-label-md uppercase">Years</p>
+<p class="font-headline-sm text-headline-sm text-on-surface">45+</p>
+</div>
+</div>
+<!-- Description Cards -->
+<div class="space-y-4">
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-[0px_4px_12px_rgba(0,0,0,0.05)] border border-outline-variant/20">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined">savings</span>
+                        Value for Money
+                    </h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                        Bhavan's Ramakrishna Vidyalaya is widely recognized for its exceptional balance between high academic standards and accessible tuition fees. It offers a premium educational experience—comparable to elite international schools—at a fraction of the cost, making it the top choice for value-conscious parents in Hyderabad.
+                    </p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-[0px_4px_12px_rgba(0,0,0,0.05)] border border-outline-variant/20">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined">architecture</span>
+                        Infrastructure & Heritage
+                    </h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                        The campus boasts an impressive 10-acre site characterized by its blend of traditional architecture and modern facilities. From a state-of-the-art auditorium and digitised smart classrooms to extensive sports complexes including a cricket ground and basketball courts, the infrastructure supports a holistic growth environment for students.
+                    </p>
+</div>
+</div>
+<!-- Facilities List -->
+<div class="space-y-4">
+<h3 class="font-headline-sm text-headline-sm text-on-surface px-2">Key Facilities</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div class="flex items-center gap-4 p-4 bg-white rounded-xl border border-outline-variant/10 shadow-sm transition-hover hover:border-primary/30">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">science</span>
+</div>
+<div>
+<p class="font-body-md font-semibold">STEM Labs</p>
+<p class="font-body-sm text-on-surface-variant">Advanced Physics & Chemistry</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-4 bg-white rounded-xl border border-outline-variant/10 shadow-sm transition-hover hover:border-primary/30">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">sports_basketball</span>
+</div>
+<div>
+<p class="font-body-md font-semibold">Sports Complex</p>
+<p class="font-body-sm text-on-surface-variant">Coached training programs</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-4 bg-white rounded-xl border border-outline-variant/10 shadow-sm transition-hover hover:border-primary/30">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">menu_book</span>
+</div>
+<div>
+<p class="font-body-md font-semibold">Digital Library</p>
+<p class="font-body-sm text-on-surface-variant">20,000+ titles available</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-4 bg-white rounded-xl border border-outline-variant/10 shadow-sm transition-hover hover:border-primary/30">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">directions_bus</span>
+</div>
+<div>
+<p class="font-body-md font-semibold">Secure Transport</p>
+<p class="font-body-sm text-on-surface-variant">GPS tracked school buses</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Sidebar Actions & Ratings -->
+<div class="md:col-span-4 space-y-6">
+<!-- Sticky Action Card -->
+<div class="sticky top-24 space-y-6">
+<div class="bg-surface-container-high p-6 rounded-3xl border border-outline-variant/20 shadow-lg">
+<div class="flex justify-between items-center mb-6">
+<div>
+<p class="text-on-surface-variant font-label-md text-label-md uppercase">Annual Fee</p>
+<h4 class="font-headline-md text-headline-md text-on-surface">₹72,000 <span class="text-label-md font-normal text-on-surface-variant">avg</span></h4>
+</div>
+<div class="bg-secondary text-on-secondary px-3 py-1 rounded-lg font-bold">
+                            Top 5%
+                        </div>
+</div>
+<div class="space-y-3">
+<button class="w-full py-4 bg-primary text-on-primary rounded-2xl font-bold text-lg shadow-md hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">edit_note</span>
+                            Apply Now
+                        </button>
+<button class="w-full py-4 bg-primary-fixed text-on-primary-fixed rounded-2xl font-bold text-lg hover:bg-primary-fixed-dim active:scale-95 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">compare_arrows</span>
+                            Compare School
+                        </button>
+</div>
+<p class="text-center font-label-md text-label-md text-on-surface-variant mt-4">
+                        Admission closing in 14 days
+                    </p>
+</div>
+<!-- Rating Distribution -->
+<div class="bg-white p-6 rounded-2xl border border-outline-variant/10 shadow-sm">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4">Parent Sentiment</h3>
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+<span class="font-label-md w-8">5★</span>
+<div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[85%] rounded-full"></div>
+</div>
+<span class="font-label-md text-on-surface-variant w-8">85%</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-md w-8">4★</span>
+<div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[10%] rounded-full"></div>
+</div>
+<span class="font-label-md text-on-surface-variant w-8">10%</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-md w-8">3★</span>
+<div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[5%] rounded-full"></div>
+</div>
+<span class="font-label-md text-on-surface-variant w-8">5%</span>
+</div>
+</div>
+<!-- Featured Review -->
+<div class="mt-6 pt-6 border-t border-outline-variant/20">
+<div class="flex items-center gap-2 mb-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-primary">person</span>
+</div>
+<p class="font-label-md font-semibold">Ananya K.</p>
+<span class="text-label-sm text-on-surface-variant ml-auto">2 days ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant italic">
+                            "Excellent focus on character building along with academics. The Sainikpuri campus is beautiful."
+                        </p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Shell Implementation) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-safe bg-surface-container-lowest dark:bg-surface-container-low border-t border-outline-variant shadow-lg md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-5 py-1 hover:bg-surface-container-high transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="font-label-md text-label-md">Explorer</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-5 py-1 hover:bg-surface-container-high transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">compare_arrows</span>
+<span class="font-label-md text-label-md">Compare</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-5 py-1 hover:bg-surface-container-high transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="font-label-md text-label-md">Map</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-5 py-1 hover:bg-surface-container-high transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label-md text-label-md">Saved</span>
+</a>
+</nav>
+<!-- Success Modal Interaction Overlay (Hidden by Default) -->
+<div class="fixed inset-0 z-[60] hidden flex items-center justify-center bg-black/60 backdrop-blur-sm px-4" id="applyModal">
+<div class="bg-white rounded-3xl p-8 max-w-sm w-full text-center shadow-2xl scale-95 transition-transform duration-300">
+<div class="w-20 h-20 bg-secondary-container text-on-secondary-container rounded-full flex items-center justify-center mx-auto mb-6 animate-float">
+<span class="material-symbols-outlined text-[40px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Interest Recorded</h3>
+<p class="font-body-md text-on-surface-variant mb-6">Bhavan's Ramakrishna Vidyalaya's admissions office has been notified of your interest. They will reach out shortly.</p>
+<button class="w-full py-3 bg-primary text-white rounded-xl font-bold hover:brightness-110" onclick="toggleModal()">Got it</button>
+</div>
+</div>
+<script>
+        function toggleModal() {
+            const modal = document.getElementById('applyModal');
+            modal.classList.toggle('hidden');
+            if(!modal.classList.contains('hidden')) {
+                setTimeout(() => {
+                    modal.querySelector('div').classList.remove('scale-95');
+                    modal.querySelector('div').classList.add('scale-100');
+                }, 10);
+            }
+        }
+
+        // Add event listener to Apply button
+        document.querySelector('button.bg-primary').addEventListener('click', toggleModal);
+    </script>
+</body></html>

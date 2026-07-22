@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model School {
+  id                 Int      @id @default(autoincrement())
+  name               String
+  location           String
+  city               String
+  state              String
+  country            String   @default("India")
+  feeRange           String
+  minAnnualFee       Int?
+  maxAnnualFee       Int?
+  hasPlayground      Boolean  @default(true)
+  playgroundRating   Int?
+  facilitiesSummary  String?
+  sourceUrls         String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@index([city])
+  @@index([minAnnualFee])
+  @@index([hasPlayground])
+}
+
+model SearchQuery {
+  id                 Int      @id @default(autoincrement())
+  queryText          String
+  minFee             Int?
+  maxFee             Int?
+  mustHavePlayground Boolean  @default(true)
+  city               String?
+  createdAt          DateTime @default(now())
+}
