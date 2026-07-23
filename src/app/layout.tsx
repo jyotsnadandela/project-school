@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ClerkProvider } from "@clerk/nextjs";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { Header } from "@/components/Header";
 import { BottomNav } from "@/components/BottomNav";
@@ -40,9 +41,11 @@ export default function RootLayout({
       <body
         className={`${plusJakarta.variable} ${inter.variable} min-h-screen bg-background text-on-surface antialiased`}
       >
-        <Header />
-        <div className="pb-28 md:pb-12">{children}</div>
-        <BottomNav />
+        <ClerkProvider>
+          <Header />
+          <div className="pb-28 md:pb-12">{children}</div>
+          <BottomNav />
+        </ClerkProvider>
       </body>
     </html>
   );
