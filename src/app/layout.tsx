@@ -41,7 +41,7 @@ export default function RootLayout({
       <body
         className={`${plusJakarta.variable} ${inter.variable} min-h-screen bg-background text-on-surface antialiased`}
       >
-        <ClerkProvider>
+        <ClerkProvider afterSignOutUrl="/">
           <Header />
           <div className="pb-28 md:pb-12">{children}</div>
           <BottomNav />
